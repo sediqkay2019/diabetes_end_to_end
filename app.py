@@ -4,7 +4,7 @@ import joblib
 import pandas as pd
 
 # Load the trained pipeline
-model = joblib.load("./model.joblib")
+model = joblib.load("app/model.joblib")
 
 # Define FastAPI app
 app = FastAPI(title="Diabetes Prediction API")
@@ -31,7 +31,6 @@ def read_root():
 @app.post("/predict")
 def predict_diabetes(data: PatientData):
     # Convert input to DataFrame
-    # input_df = pd.DataFrame([data.dict()])
     input_df = pd.DataFrame([data.dict()])
     input_df['hypertension'] = input_df['hypertension'].astype(str)
     input_df['heart_disease'] = input_df['heart_disease'].astype(str)

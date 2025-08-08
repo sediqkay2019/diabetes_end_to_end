@@ -96,33 +96,13 @@ def build_classification_pipeline(preprocessor, feature_selector, model):
     return pipeline
 
 
-# Feature selection using Random Forest
-rf_selector = RFECV(
-    estimator=RandomForestClassifier(n_estimators=100, random_state=42),
-    step=1,
-    cv=StratifiedKFold(5),
-    scoring='f1',
-    min_features_to_select=1,
-    n_jobs=-1
-)
-
-# Actual model (you can switch this)
-final_model = LGBMClassifier(random_state=42,
-                             num_leaves=74,
-                             learning_rate=0.018767381668532566,
-                             n_estimators=130,
-                             max_depth=5,
-                             subsample=0.560753476137657,
-                             reg_alpha=3.185668086083252,
-                             reg_lambda=3.6564702608567443)
-
-
+# ------------------ MAIN EXECUTION ------------------
 if __name__ == "__main__":
 
   # Load data
     data = load_dataset('diabetes_prediction_dataset.csv')
 
-    # Optional: Replace invalid values with NaN (example)
+    # Replace specific values with NaN
     replacements = {
         'gender': ['Other'],
         'smoking_history': ['No Info']
