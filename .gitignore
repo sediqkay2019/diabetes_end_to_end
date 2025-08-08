@@ -1,0 +1,51 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Environment variables
+*.env
+.env.*
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Model & data files
+*.joblib
+*.pkl
+*.h5
+*.model
+*.ckpt
+*.npy
+*.npz
+*.csv
+*.xlsx
+
+# Logs
+*.log
+logs/
+logging/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# FastAPI build artifacts
+*.sqlite3
+
+# VS Code settings
+.vscode/
+
+# PyCharm settings
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
